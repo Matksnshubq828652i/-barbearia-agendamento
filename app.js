@@ -1,6 +1,6 @@
 // Configure these two values after creating your Supabase project.
-const SUPABASE_URL = "COLE_A_URL_DO_SEU_PROJETO";
-const SUPABASE_ANON_KEY = "COLE_SUA_CHAVE_ANON_PUBLIC";
+const SUPABASE_URL = "https://ytdccihpvehhphjwkpjd.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_44L7F_P_58BUL9sQqDfAwA_YBa4xR5g";
 const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("COLE_") && !SUPABASE_ANON_KEY.includes("COLE_");
 const db = configured && window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 const form = document.querySelector("#booking-form");
