@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101010"><meta name="description" content="Agende seu horário na barbearia.">
+  <title>Barbearia — Agendamento</title><link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#"><span class="brand-mark">B</span><span>BARBEARIA<small>ESTILO & PERSONALIDADE</small></span></a><a class="admin-link" href="admin.html">Área do barbeiro ↗</a></header>
+  <main>
+    <section class="hero"><div class="eyebrow">SEU ESTILO COMEÇA AQUI</div><h1>Seu próximo corte.<br><em>Seu melhor momento.</em></h1><p>Escolha o barbeiro, encontre um horário e faça seu agendamento.</p><a class="primary-link" href="#agendar">AGENDAR AGORA <span>↓</span></a></section>
+    <section class="booking-section" id="agendar"><div class="section-heading"><div class="eyebrow">RESERVA ONLINE</div><h2>Agende seu horário</h2><p>Preencha os dados abaixo. É rápido e fácil.</p></div>
+      <form id="booking-form" class="booking-card">
+        <div class="field-grid">
+          <label>Seu nome<input name="customer_name" required maxlength="80" placeholder="Como podemos te chamar?"></label>
+          <label>WhatsApp<input name="phone" required inputmode="tel" maxlength="20" placeholder="(00) 00000-0000"></label>
+          <label>Barbeiro<select name="barber" required><option value="">Selecione</option><option>Jhonatan</option><option>Richago</option></select></label>
+          <label>Serviço<select name="service" required><option value="">Selecione o serviço</option><option value="Corte">Corte</option><option value="Barba">Barba</option><option value="Corte + barba">Corte + barba</option><option value="Outro">Outro / combinar</option></select></label>
+          <label>Data<input name="booking_date" id="booking-date" type="date" required></label>
+          <label>Horário<input name="booking_time" type="time" required></label>
+        </div>
+        <label class="notes-label">Observação (opcional)<textarea name="notes" rows="3" maxlength="300" placeholder="Conte algo que o barbeiro precisa saber..."></textarea></label>
+        <button class="submit-button" type="submit">SOLICITAR AGENDAMENTO <span>→</span></button>
+        <p class="form-note">O horário fica sujeito à confirmação da barbearia.</p>
+        <div id="form-message" class="message" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+    <section class="extras"><div><div class="eyebrow">MAIS QUE UM CORTE</div><h2>Chegue, relaxe<br>e aproveite.</h2><p>Enquanto espera, aproveite as opções de lazer disponíveis na barbearia.</p></div><div class="extra-list"><article><span>01</span><div><h3>PlayStation 4</h3><p>FIFA — R$ 3,00 por ficha</p></div></article><article><span>02</span><div><h3>Sinuca</h3><p>R$ 1,00 por ficha</p></div></article><article><span>03</span><div><h3>Boxe recreativo</h3><p>Desafio recreativo de 5 minutos, com luvas e proteção adequada.</p></div></article><article><span>04</span><div><h3>Bebidas</h3><p>Cervejas e doses de whisky disponíveis para maiores de 18 anos.</p></div></article></div></section>
+  </main>
+  <footer><span>BARBEARIA</span><span>SEGUNDA A SEXTA · ATENDIMENTO COM AGENDAMENTO</span></footer>
+  <script src="app.js"></script>
+</body></html>
