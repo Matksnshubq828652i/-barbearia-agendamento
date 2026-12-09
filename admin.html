@@ -3,7 +3,7 @@
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body><header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">B</span><span>BARBEARIA<small>PAINEL ADMINISTRATIVO</small></span></a><a class="admin-link" href="index.html">← Voltar ao site</a></header>
 <main class="admin-wrap"><div class="eyebrow">GESTÃO DE RESERVAS</div><h1>Painel do barbeiro</h1><div class="admin-box" id="login-box"><p>Entre com o usuário administrador criado no Supabase.</p><form id="login-form"><input name="email" type="email" placeholder="E-mail" required><input name="password" type="password" placeholder="Senha" required><button>ENTRAR</button></form></div><div id="dashboard" class="hidden"><div class="admin-box"><button id="logout">SAIR</button><p id="admin-message" class="admin-message"></p><div id="booking-list"></div></div></div></main>
 <script>
-const URL="COLE_A_URL_DO_SEU_PROJETO",KEY="COLE_SUA_CHAVE_ANON_PUBLIC";
+const URL="https://ytdccihpvehhphjwkpjd.supabase.co",KEY="sb_publishable_44L7F_P_58BUL9sQqDfAwA_YBa4xR5g";
 const ready=URL.startsWith("https://")&&!URL.includes("COLE_")&&!KEY.includes("COLE_");
 const client=ready?window.supabase.createClient(URL,KEY):null;
 const loginBox=document.querySelector("#login-box"),dashboard=document.querySelector("#dashboard"),list=document.querySelector("#booking-list"),msg=document.querySelector("#admin-message");
