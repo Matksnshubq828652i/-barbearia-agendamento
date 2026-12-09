@@ -7,7 +7,7 @@ const form = document.querySelector("#booking-form");
 const message = document.querySelector("#form-message");
 const dateInput = document.querySelector("#booking-date");
 const today = new Date(); dateInput.min = new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
-function show(text,type){message.textContent=text;message.className="message "+type;}
+function show(text,type){message.textContent=text;message.className="message "+type;}\nfunction addWhatsAppLink(data){const details=`Olá! Fiz uma solicitação de agendamento pelo site:\\nNome: ${data.customer_name}\\nWhatsApp: ${data.phone}\\nBarbeiro: ${data.barber}\\nServiço: ${data.service}\\nData: ${data.booking_date}\\nHorário: ${data.booking_time}\\nObservação: ${data.notes||"Nenhuma"}\\nPode confirmar, por favor?`;const link=document.createElement("a");link.href="https://wa.me/5522981612473?text="+encodeURIComponent(details);link.target="_blank";link.rel="noopener";link.textContent="Enviar solicitação pelo WhatsApp";link.style="display:inline-block;margin-top:10px;color:#c5a46d;font-weight:700";message.appendChild(document.createElement("br"));message.appendChild(link);}
 form.addEventListener("submit",async(event)=>{
   event.preventDefault();
   const data=Object.fromEntries(new FormData(form).entries());
@@ -18,7 +18,7 @@ form.addEventListener("submit",async(event)=>{
     if(db){
       const {error}=await db.from("bookings").insert([{customer_name:data.customer_name.trim(),phone:data.phone.trim(),barber:data.barber,service:data.service,booking_date:data.booking_date,booking_time:data.booking_time,notes:data.notes.trim()}]);
       if(error){if(error.code==="23505")throw new Error("Esse horário já foi reservado para esse barbeiro. Escolha outro.");throw error;}
-      show("Solicitação enviada! Aguarde a confirmação da barbearia pelo WhatsApp.","success");
+      show("Solicitação registrada no site! Para avisar a barbearia e pedir a confirmação, toque abaixo:","success");addWhatsAppLink(data);
     }else{
       const bookings=JSON.parse(localStorage.getItem("barber_demo_bookings")||"[]");
       if(bookings.some(b=>b.barber===data.barber&&b.booking_date===data.booking_date&&b.booking_time===data.booking_time))throw new Error("Esse horário já está ocupado para esse barbeiro. Escolha outro.");
