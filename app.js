@@ -16,9 +16,9 @@ form.addEventListener("submit",async(event)=>{
   const submit=form.querySelector("button");submit.disabled=true;submit.textContent="ENVIANDO...";
   try{
     if(db){
-      const {error}=await db.from("bookings").insert([{customer_name:data.customer_name.trim(),phone:data.phone.trim(),barber:data.barber,service:data.service,booking_date:data.booking_date,booking_time:data.booking_time,notes:data.notes.trim()}]);
+      const {data: saved,error}=await db.from("bookings").insert([{customer_name:data.customer_name.trim(),phone:data.phone.trim(),barber:data.barber,service:data.service,booking_date:data.booking_date,booking_time:data.booking_time,notes:data.notes.trim()}]).select("id").single();
       if(error){if(error.code==="23505")throw new Error("Esse horário já foi reservado para esse barbeiro. Escolha outro.");throw error;}
-      show("Solicitação registrada no site! Para avisar a barbearia e pedir a confirmação, toque abaixo:","success");addWhatsAppLink(data);
+      show("Agendamento registrado! Tentando enviar a confirmação pelo WhatsApp...","success"); try { const { error: sendError } = await db.functions.invoke("send-whatsapp-confirmation", { body: { booking_id: saved.id } }); if (sendError) throw sendError; show("Agendamento registrado! A solicitação de envio da confirmação foi aceita pelo WhatsApp.","success"); } catch (sendError) { show("Agendamento registrado, mas o WhatsApp automático ainda não está configurado. Você pode avisar a barbearia manualmente:","success"); addWhatsAppLink(data); }
     }else{
       const bookings=JSON.parse(localStorage.getItem("barber_demo_bookings")||"[]");
       if(bookings.some(b=>b.barber===data.barber&&b.booking_date===data.booking_date&&b.booking_time===data.booking_time))throw new Error("Esse horário já está ocupado para esse barbeiro. Escolha outro.");
